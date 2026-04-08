@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Sparkle • Starry Magic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&amp;display=swap');
+
+        :root {
+            --tw-color-primary: #ff3366;
+        }
+
+        body {
+            background: radial-gradient(circle at center, #0a0014 0%, #000000 80%);
+            color: white;
+            overflow-x: hidden;
+            font-family: system-ui, sans-serif;
+        }
+
+        .star-text {
+            font-family: 'Playfair Display', system-ui, sans-serif;
+            font-weight: 900;
+            font-size: 4.8rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #ff3366, #ffaa00, #ffee00, #ff3366);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 
+                0 0 20px #ff3366,
+                0 0 40px #ffaa00,
+                0 0 60px #ffee00;
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        /* Star particle container for name */
+        .star-name-container {
+            position: relative;
+            display: inline-block;
+            min-height: 140px;
+            padding: 20px;
+        }
+
+        .star-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .name-wrapper {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .name-letter {
+            display: inline-block;
+            animation: starPop 1.2s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards;
+        }
+
+        @keyframes starPop {
+            0% {
+                opacity: 0;
+                transform: scale(0.2) translateY(60px) rotate(-25deg);
+                filter: brightness(0.4);
+            }
+            70% {
+                transform: scale(1.2) translateY(-12px) rotate(12deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0) rotate(0deg);
+                filter: brightness(1.2);
+            }
+        }
+
+        /* Water wave distortion on hover */
+        .wave-name {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wave-name:hover .name-wrapper {
+            animation: waveDistort 1.8s ease-in-out;
+        }
+
+        @keyframes waveDistort {
+            0%, 100% { transform: translateY(0) skew(0deg); }
+            25% { transform: translateY(-6px) skew(8deg); }
+            50% { transform: translateY(8px) skew(-6deg); }
+            75% { transform: translateY(-4px) skew(4deg); }
+        }
+
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.75) 20%, transparent 70%);
+            animation: waterWave 1.4s ease-out forwards;
+            pointer-events: none;
+            box-shadow: 0 0 30px #ffaa00;
+        }
+
+        @keyframes waterWave {
+            to {
+                transform: scale(5);
+                opacity: 0;
+            }
+        }
+
+        .float-star {
+            position: absolute;
+            font-size: 1.6rem;
+            color: #ffeeaa;
+            text-shadow: 0 0 12px #ffdd66;
+            animation: floatStar linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes floatStar {
+            0% { transform: translateY(120vh) rotate(0deg); opacity: 0; }
+            15% { opacity: 1; }
+            85% { opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(1080deg); opacity: 0; }
+        }
+
+        .heart-beat {
+            animation: heartbeat 2.2s infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- PAGE 1 -->
+    <div id="page1" class="flex-1 flex flex-col relative min-h-screen">
+        <div id="floating1" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+
+        <div class="flex-1 flex flex-col items-center justify-center px-5 py-12 relative z-10">
+            
+            <div onclick="triggerRipple(event, this)" class="cursor-pointer mb-12 text-center">
+                <h1 class="star-text text-7xl tracking-widest">LOVE</h1>
+                <div class="flex justify-center gap-4 mt-4 text-4xl heart-beat">
+                    💖 ✨ 💖
+                </div>
+            </div>
+
+            <div class="text-center mb-10">
+                <p class="text-3xl font-medium">Create Your Starry Love</p>
+                <p class="text-orange-300 text-xl mt-2">Type your name and touch the stars ✨</p>
+            </div>
+
+            <!-- Name Input -->
+            <div class="w-full max-w-lg bg-white/10 backdrop-blur-2xl border border-white/30 rounded-3xl p-2 shadow-2xl">
+                <div class="flex bg-black/60 rounded-3xl px-7 py-5 items-center gap-4">
+                    <input id="nameInput1" 
+                           type="text" 
+                           placeholder="YOUR NAME" 
+                           class="flex-1 bg-transparent text-center text-2xl uppercase outline-none placeholder:text-white/50 font-medium">
+                    <button onclick="generateStarryName1()" 
+                            class="bg-gradient-to-br from-pink-600 to-amber-500 px-10 py-4 rounded-2xl font-bold text-xl shadow-lg active:scale-95">
+                        ✨ CREATE
+                    </button>
+                </div>
+            </div>
+
+            <!-- Starry Generated Name -->
+            <div id="generated1" class="star-name-container mt-16 w-full max-w-xl flex justify-center"></div>
+
+            <!-- Stickers -->
+            <div class="flex gap-8 text-5xl mt-10 opacity-75">
+                🦋 🌹 💫 🌸 💞 🦋
+            </div>
+
+            <div onclick="goToPage2()" 
+                 class="mt-auto mb-8 cursor-pointer bg-white/10 hover:bg-white/20 border border-white/30 text-xl font-medium px-12 py-6 rounded-3xl flex items-center gap-4 shadow-inner">
+                Make it for your loved one 💕
+            </div>
+
+            <div class="text-xs tracking-[4px] text-white/50 font-light">
+                developed by toybur
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div id="page2" class="hidden flex-1 flex flex-col relative min-h-screen">
+        <div id="floating2" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+
+        <div class="flex-1 flex flex-col items-center justify-center px-5 py-12 relative z-10">
+            
+            <!-- Back -->
+            <button onclick="goToPage1()" class="absolute top-8 left-6 text-white/70 hover:text-white text-xl flex items-center gap-2">
+                ← Back
+            </button>
+
+            <div onclick="triggerRipple(event, this)" class="cursor-pointer mb-12 text-center">
+                <h1 class="star-text text-7xl tracking-widest">LOVE</h1>
+                <div class="flex justify-center gap-4 mt-4 text-4xl heart-beat">
+                    💖 ✨ 💖
+                </div>
+            </div>
+
+            <div class="text-center mb-8">
+                <p class="text-3xl">For You &amp; Your Special One</p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-8 w-full max-w-lg">
+                <!-- Your Name -->
+                <div>
+                    <p class="text-orange-200 mb-3 text-sm tracking-widest">YOUR NAME</p>
+                    <div class="bg-white/10 backdrop-blur-2xl border border-white/30 rounded-3xl p-2">
+                        <input id="yourName" type="text" placeholder="YOUR NAME" 
+                               class="w-full bg-transparent text-center text-2xl uppercase outline-none py-5 placeholder:text-white/50">
+                    </div>
+                </div>
+
+                <!-- Loved One Name -->
+                <div>
+                    <p class="text-orange-200 mb-3 text-sm tracking-widest">LOVED ONE'S NAME</p>
+                    <div class="bg-white/10 backdrop-blur-2xl border border-white/30 rounded-3xl p-2">
+                        <input id="lovedName" type="text" placeholder="LOVED ONE" 
+                               class="w-full bg-transparent text-center text-2xl uppercase outline-none py-5 placeholder:text-white/50">
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="generateStarryName2()" 
+                    class="mt-10 bg-gradient-to-br from-pink-600 to-amber-500 w-full max-w-lg py-6 rounded-3xl text-2xl font-bold shadow-xl active:scale-[0.98]">
+                ✨ GENERATE STARRY NAMES ✨
+            </button>
+
+            <!-- Generated Names -->
+            <div class="mt-12 w-full max-w-2xl grid grid-cols-1 gap-12">
+                <div>
+                    <p class="text-center text-white/70 mb-4 text-sm">YOUR NAME IN STARS</p>
+                    <div id="generatedYour" class="star-name-container mx-auto"></div>
+                </div>
+                <div>
+                    <p class="text-center text-white/70 mb-4 text-sm">YOUR LOVED ONE IN STARS</p>
+                    <div id="generatedLoved" class="star-name-container mx-auto"></div>
+                </div>
+            </div>
+
+            <div class="mt-auto text-xs tracking-[4px] text-white/50 pt-10">
+                developed by toybur
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create floating twinkling stars
+        function createFloatingStars(containerId) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            const emojis = ['✨', '⭐', '🌟', '💫', '✨'];
+
+            for (let i = 0; i < 35; i++) {
+                const star = document.createElement('div');
+                star.className = 'float-star';
+                star.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                star.style.left = Math.random() * 100 + '%';
+                star.style.animationDuration = (12 + Math.random() * 22) + 's';
+                star.style.animationDelay = '-' + (Math.random() * 25) + 's';
+                star.style.opacity = 0.5 + Math.random() * 0.5;
+                container.appendChild(star);
+            }
+        }
+
+        // Ripple effect
+        function triggerRipple(e, el) {
+            for (let i = 0; i < 4; i++) {
+                setTimeout(() => {
+                    const ripple = document.createElement('div');
+                    ripple.className = 'ripple';
+                    const size = 120 + i * 40;
+                    ripple.style.width = `${size}px`;
+                    ripple.style.height = `${size}px`;
+                    
+                    const rect = el.getBoundingClientRect();
+                    const x = e.clientX - rect.left - size/2;
+                    const y = e.clientY - rect.top - size/2;
+                    
+                    ripple.style.left = `${x}px`;
+                    ripple.style.top = `${y}px`;
+                    ripple.style.animationDelay = (i * 70) + 'ms';
+                    
+                    el.appendChild(ripple);
+                    setTimeout(() => ripple.remove(), 1800);
+                }, i * 90);
+            }
+        }
+
+        // Generate starry name with canvas particles
+        function generateStarryName(containerId, name) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+
+            if (!name) return;
+
+            const wrapper = document.createElement('div');
+            wrapper.className = 'star-name-container wave-name';
+
+            const canvas = document.createElement('canvas');
+            canvas.className = 'star-canvas';
+            canvas.width = 600;
+            canvas.height = 180;
+
+            const nameDiv = document.createElement('div');
+            nameDiv.className = 'name-wrapper text-center';
+
+            const text = document.createElement('div');
+            text.className = 'star-text';
+            text.style.fontSize = '3.8rem';
+
+            name.split('').forEach((char, index) => {
+                const span = document.createElement('span');
+                span.className = 'name-letter';
+                span.style.animationDelay = (index * 80) + 'ms';
+                span.textContent = char === ' ' ? '\u00A0\u00A0' : char;
+                text.appendChild(span);
+            });
+
+            nameDiv.appendChild(text);
+            wrapper.appendChild(canvas);
+            wrapper.appendChild(nameDiv);
+
+            // Click to trigger water wave + ripple
+            wrapper.addEventListener('click', (e) => {
+                triggerRipple(e, wrapper);
+                // Extra wave
+                nameDiv.style.animation = 'none';
+                setTimeout(() => {
+                    nameDiv.style.animation = 'waveDistort 1.6s ease-in-out';
+                }, 10);
+            });
+
+            container.appendChild(wrapper);
+
+            // Simple star particles on canvas
+            drawStarryCanvas(canvas, name);
+        }
+
+        function drawStarryCanvas(canvas, text) {
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+
+            function createParticles() {
+                particles = [];
+                const centerX = canvas.width / 2;
+                const centerY = canvas.height / 2 + 30;
+
+                for (let i = 0; i < 80; i++) {
+                    particles.push({
+                        x: centerX + (Math.random() - 0.5) * 420,
+                        y: centerY + (Math.random() - 0.5) * 80,
+                        size: Math.random() * 3.5 + 1.5,
+                        speed: Math.random() * 1.2 + 0.6,
+                        opacity: Math.random() * 0.8 + 0.4,
+                        hue: 30 + Math.random() * 50
+                    });
+                }
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                particles.forEach((p, i) => {
+                    ctx.save();
+                    ctx.globalAlpha = p.opacity + Math.sin(Date.now() / 300 + i) * 0.3;
+                    ctx.fillStyle = `hsl(${p.hue}, 100%, 95%)`;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Twinkle
+                    p.opacity += Math.sin(Date.now() / 180) * 0.015;
+                    if (p.opacity > 1) p.opacity = 1;
+                    if (p.opacity < 0.3) p.opacity = 0.3;
+
+                    p.y -= p.speed * 0.6;
+                    if (p.y < 30) p.y = canvas.height - 30;
+                    ctx.restore();
+                });
+
+                requestAnimationFrame(animate);
+            }
+
+            createParticles();
+            animate();
+        }
+
+        function generateStarryName1() {
+            const input = document.getElementById('nameInput1').value.trim().toUpperCase();
+            if (!input) return;
+            generateStarryName('generated1', input);
+        }
+
+        function generateStarryName2() {
+            const your = document.getElementById('yourName').value.trim().toUpperCase();
+            const loved = document.getElementById('lovedName').value.trim().toUpperCase();
+
+            if (your) generateStarryName('generatedYour', your);
+            if (loved) generateStarryName('generatedLoved', loved);
+        }
+
+        function goToPage2() {
+            document.getElementById('page1').classList.add('hidden');
+            document.getElementById('page2').classList.remove('hidden');
+            createFloatingStars('floating2');
+        }
+
+        function goToPage1() {
+            document.getElementById('page2').classList.add('hidden');
+            document.getElementById('page1').classList.remove('hidden');
+            createFloatingStars('floating1');
+        }
+
+        // Init
+        window.onload = () => {
+            createFloatingStars('floating1');
+            console.log('%c🌟 Starry Love website loaded for Toybur ❤️', 'color:#ffaa00; font-size:14px');
+        };
+    </script>
+</body>
+</html>
